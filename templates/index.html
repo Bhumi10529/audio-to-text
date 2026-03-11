@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Audio to Text Converter</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Audio to Text Converter</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="audio" required>
+
+<br><br>
+
+<button type="submit">Convert</button>
+
+</form>
+
+<div class="result">
+
+<h3>Result</h3>
+
+<p>{{ text }}</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
