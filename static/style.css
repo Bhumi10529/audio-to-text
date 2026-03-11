@@ -8,61 +8,107 @@ body{
     align-items:center;
 }
 
-/* Card Container */
+/* Main Card */
 .container{
     background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     padding:40px;
-    border-radius:15px;
-    width:420px;
+    border-radius:18px;
+    width:450px;
     text-align:center;
-    box-shadow:0 15px 35px rgba(0,0,0,0.2);
-    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.25);
     color:white;
 }
 
 /* Title */
 h1{
     margin-bottom:25px;
-    font-size:26px;
+    font-size:28px;
     letter-spacing:1px;
+}
+
+/* Section headings */
+h3{
+    margin-top:20px;
+    margin-bottom:10px;
+    font-weight:500;
 }
 
 /* File input */
 input[type="file"]{
     margin:15px 0;
     padding:8px;
-    border-radius:6px;
+    border-radius:8px;
     border:none;
-    background:white;
+    background:black;
+    width:90%;
 }
 
-/* Button */
+/* Buttons */
 button{
     background: linear-gradient(45deg,#ff7eb3,#ff758c);
     color:white;
     border:none;
-    padding:12px 25px;
-    font-size:16px;
+    padding:12px 22px;
+    font-size:15px;
     border-radius:25px;
     cursor:pointer;
     transition:all 0.3s ease;
+    margin:6px;
 }
 
-/* Button hover animation */
+/* Button Hover */
 button:hover{
     transform: translateY(-3px);
     box-shadow:0 8px 20px rgba(0,0,0,0.3);
 }
 
-/* Result box */
+/* Recording buttons */
+button:nth-child(1){
+    background: linear-gradient(45deg,#36d1dc,#5b86e5);
+}
+
+button:nth-child(2){
+    background: linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/* Status text */
+#status{
+    margin-top:10px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* Divider line */
+hr{
+    border:none;
+    height:1px;
+    background:rgba(255,255,255,0.3);
+    margin:25px 0;
+}
+
+/* Result Box */
 .result{
-    margin-top:25px;
-    padding:15px;
+    margin-top:20px;
+    padding:18px;
     background:rgba(255,255,255,0.2);
-    border-radius:10px;
-    backdrop-filter: blur(5px);
+    border-radius:12px;
+    backdrop-filter: blur(6px);
     color:white;
     font-size:15px;
-    line-height:1.5;
+    line-height:1.6;
+}
+
+/* Result headings */
+.result h3{
+    margin-bottom:6px;
+}
+
+/* Result text */
+.result p{
+    background:rgba(0,0,0,0.15);
+    padding:10px;
+    border-radius:8px;
+    word-wrap:break-word;
 }

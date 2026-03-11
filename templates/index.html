@@ -14,7 +14,9 @@
 
 <form method="POST" enctype="multipart/form-data">
 
-<input type="file" name="audio" required>
+<h3>Upload Audio</h3>
+
+<input type="file" name="audio">
 
 <br><br>
 
@@ -22,15 +24,76 @@
 
 </form>
 
+<hr>
+
+<h3>Or Record Live Audio</h3>
+
+<button onclick="startRecording()">🎤 Start Recording</button>
+<button onclick="stopRecording()">⏹ Stop</button>
+
+<p id="status"></p>
+
+<hr>
+
 <div class="result">
 
-<h3>Result</h3>
-
+<h3>Text Output</h3>
 <p>{{ text }}</p>
 
+<h3>Sentiment</h3>
+<p>{{ sentiment }}</p>
+
 </div>
 
 </div>
+
+<script>
+
+let recorder;
+let audioChunks = [];
+
+async function startRecording() {
+
+document.getElementById("status").innerText = "Recording...";
+
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+recorder = new MediaRecorder(stream);
+
+recorder.start();
+
+audioChunks = [];
+
+recorder.ondataavailable = event => {
+audioChunks.push(event.data);
+};
+
+}
+
+function stopRecording() {
+
+recorder.stop();
+
+document.getElementById("status").innerText = "Processing audio...";
+
+recorder.onstop = async () => {
+
+const blob = new Blob(audioChunks, { type: 'audio/webm' });
+const formData = new FormData();
+
+formData.append("audio", blob, "recording.webm");
+await fetch("/", {
+method: "POST",
+body: formData
+}).then(() => {
+location.reload();
+});
+
+};
+
+}
+
+</script>
 
 </body>
 </html>
